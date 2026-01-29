@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Urban Infrastructure Resilience AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Leaflet CSS for map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page dark-mode" id="pageRoot">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-title">
+        <h1>Urban Infrastructure Resilience AI</h1>
+        <p>Proactive risk assessment for urban assets</p>
+      </div>
+      <button class="dark-toggle" id="darkToggle" type="button">🌙</button>
+    </header>
+
+    <!-- CONTROL PANEL -->
+    <section class="controls">
+      <div class="control-group">
+        <label for="cityInput">City</label>
+        <input id="cityInput" type="text" placeholder="Enter city name" />
+      </div>
+
+      <div class="control-group">
+        <label for="typeSelect">Infrastructure type</label>
+        <select id="typeSelect">
+          <option>Bridge</option>
+          <option>Road</option>
+          <option>Tunnel</option>
+        </select>
+      </div>
+
+      <button class="primary-btn" type="button">
+        🤖 Analyze Infrastructure
+      </button>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- DATA INPUT FORM -->
+      <section class="card data-input">
+        <h2>Data Input</h2>
+
+        <form class="data-form">
+          <div class="field">
+            <label for="assetType">Infrastructure type</label>
+            <select id="assetType" name="assetType">
+              <option value="road">Road</option>
+              <option value="bridge">Bridge</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="assetAge">Age of asset (years)</label>
+            <input
+              type="number"
+              id="assetAge"
+              name="assetAge"
+              min="0"
+              placeholder="e.g., 25"
+            />
+          </div>
+
+          <div class="field">
+            <label for="usageLevel">Usage level</label>
+            <select id="usageLevel" name="usageLevel">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Flood prone?</label>
+            <div class="inline-options">
+              <label><input type="radio" name="floodProne" value="yes" /> Yes</label>
+              <label><input type="radio" name="floodProne" value="no" /> No</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tempRange">Temperature range (°C)</label>
+            <input
+              type="text"
+              id="tempRange"
+              name="tempRange"
+              placeholder="e.g., 10 – 45"
+            />
+          </div>
+
+          <div class="field">
+            <label for="rainLevel">Rainfall (mm)</label>
+            <input
+              type="number"
+              id="rainLevel"
+              name="rainLevel"
+              min="0"
+              placeholder="e.g., 250"
+            />
+          </div>
+        </form>
+      </section>
+
+      <!-- KPI CARDS -->
+      <section class="kpi-row">
+        <article class="kpi-card kpi-risk">
+          <div class="kpi-label">Risk Level</div>
+          <div class="kpi-value">High</div>
+          <div class="kpi-status-dot risk-high-dot"></div>
+        </article>
+
+        <article class="kpi-card kpi-score">
+          <div class="kpi-label">Risk Score</div>
+          <div class="kpi-value">78%</div>
+          <p class="kpi-note">Simulated AI risk score</p>
+        </article>
+
+        <article class="kpi-card kpi-status">
+          <div class="kpi-label">Status</div>
+          <div class="kpi-value status-warning">Action Required</div>
+          <p class="kpi-note">Inspect within 7 days</p>
+        </article>
+      </section>
+
+      <!-- MAIN TWO-COLUMN SECTION -->
+      <section class="main-grid">
+        <!-- Map panel -->
+        <section class="panel">
+          <header class="panel-header">
+            <div class="panel-title">
+              <span class="icon">📍</span>
+              <h2>Map View</h2>
+            </div>
+            <p class="panel-subtitle">Approximate asset location</p>
+          </header>
+          <div class="panel-body map-body">
+            <div id="map"></div>
+          </div>
+        </section>
+
+        <!-- AI Recommendation + Chatbot -->
+        <section class="panel">
+          <header class="panel-header">
+            <div class="panel-title">
+              <span class="icon">🤖</span>
+              <h2>AI Recommendations</h2>
+            </div>
+            <p class="panel-subtitle">Explainable insights & actions</p>
+          </header>
+          <div class="panel-body ai-column">
+            <div>
+              <div class="explain-block">
+                <h3>Why risk is high</h3>
+                <ul>
+                  <li>Traffic load has exceeded design capacity on 18 of the last 30 days.</li>
+                  <li>Recent heavy rainfall events increased structural stress and corrosion risk.</li>
+                  <li>Vibration patterns show a rising trend compared to baseline measurements.</li>
+                </ul>
+              </div>
+
+              <div class="explain-block">
+                <h3>Recommended maintenance actions</h3>
+                <ol>
+                  <li>Schedule a detailed structural inspection within the next 7 days.</li>
+                  <li>Introduce temporary load restrictions during peak traffic hours.</li>
+                  <li>Install additional sensors at mid‑span to track vibration and displacement.</li>
+                </ol>
+              </div>
+
+              <button class="secondary-btn" type="button">
+                📄 Export maintenance summary (mock)
+              </button>
+            </div>
+
+            <!-- Chatbot block -->
+            <div class="chatbot">
+              <div class="chatbot-header">
+                <span>💬</span>
+                <strong>Resilience Assistant</strong>
+              </div>
+              <div class="chat-window" id="chatWindow">
+                <div class="chat-msg bot">
+                  Bot: Ask me why this asset is risky or how to reduce risk.
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input
+                  type="text"
+                  id="chatInput"
+                  placeholder="Type your question about this infrastructure..."
+                />
+                <button type="button" id="chatSend">Send</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Leaflet JS for map -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
